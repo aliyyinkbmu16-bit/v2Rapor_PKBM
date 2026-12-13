@@ -44,9 +44,9 @@
     select, input, textarea {
       width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: middle; }
-    th { background: #EDF4F6; color: var(--primary); font-weight: 700; }
+    table.ui-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    table.ui-table th, table.ui-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: middle; }
+    table.ui-table th { background: #EDF4F6; color: var(--primary); font-weight: 700; }
     .btn {
       background: var(--primary); color: #fff; border: none; padding: 9px 16px;
       border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;
@@ -72,31 +72,165 @@
       position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
       padding: 12px 18px; border-radius: 8px; font-size: 13px; z-index: 9999; display: none; max-width: 380px;
     }
-    .rapor-sheet {
-      background: #fff; padding: 20mm 18mm; border: 1px solid #9CA3AF;
-      max-width: 215mm; margin: 0 auto; color: #000;
+
+    /* === STYLING RAPOR SIAP CETAK (SESUAI TEMPLATE 423-428.PDF) === */
+    .rapor-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
     }
-    .rapor-kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 14px; }
-    .rapor-kop h2 { margin: 0; font-size: 16pt; letter-spacing: 0.5px; }
-    .rapor-kop p { margin: 2px 0; font-size: 9.5pt; }
-    .meta-table td { border: none; padding: 3px 6px; font-size: 10pt; }
-    .nilai-table th { background: #E5E7EB !important; color: #000 !important; text-align: center; font-size: 9.5pt; }
-    .nilai-table td { font-size: 9.5pt; padding: 6px; }
-    .ttd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 28px; text-align: center; font-size: 10pt; }
-    .ttd-space { height: 64px; }
+    .rapor-page {
+      background: #fff;
+      width: 215mm;
+      min-height: 297mm;
+      padding: 15mm 16mm;
+      border: 1px solid #9CA3AF;
+      color: #000;
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+      font-size: 10pt;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .rapor-header-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      margin-bottom: 10px;
+      font-size: 9.5pt;
+    }
+    .rapor-header-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .rapor-header-table td {
+      padding: 2px 3px;
+      vertical-align: top;
+      border: none;
+    }
+    .rapor-header-table td.val-line {
+      border-bottom: 1px solid #000;
+      font-weight: 700;
+    }
+    .rapor-header-table td.val-plain {
+      border-bottom: 1px solid #000;
+    }
+    .rapor-banner {
+      background: #D9D9D9;
+      text-align: center;
+      font-weight: 700;
+      font-size: 10.5pt;
+      padding: 4px 0;
+      margin: 10px 0 12px 0;
+      letter-spacing: 0.3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .rapor-sec-title {
+      font-weight: 700;
+      font-size: 10pt;
+      margin: 8px 0 6px 0;
+    }
+    .rapor-sub-title {
+      font-weight: 700;
+      font-size: 10pt;
+      margin: 8px 0 4px 12px;
+    }
+    table.rapor-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 9.5pt;
+    }
+    table.rapor-tbl th, table.rapor-tbl td {
+      border: 1.2px solid #000;
+      padding: 5px 6px;
+      vertical-align: middle;
+    }
+    table.rapor-tbl th {
+      background: #FFFFFF;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sikap-predikat-cell {
+      width: 24%;
+      height: 115px;
+      text-align: center;
+      font-size: 34pt;
+      font-weight: 400;
+    }
+    .sikap-desc-cell {
+      vertical-align: top !important;
+      padding: 8px 10px !important;
+      line-height: 1.45;
+    }
+    .row-kelompok td {
+      font-weight: 700;
+      background: #FFFFFF;
+    }
+    .cell-grey {
+      background: #BFBFBF !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .box-catatan {
+      border: 1.2px solid #000;
+      min-height: 52px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+    .rapor-ttd-area {
+      margin-top: 24px;
+      font-size: 9.5pt;
+    }
+    .rapor-ttd-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .rapor-ttd-col {
+      width: 42%;
+    }
+    .rapor-ttd-space {
+      height: 58px;
+    }
+    .rapor-ttd-center {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .center { text-align: center; }
+    .bold { font-weight: 700; }
+
     @media print {
+      @page {
+        size: F4 portrait;
+        margin: 12mm 14mm;
+      }
       body { background: #fff; }
-      header, nav, .no-print, #toast { display: none !important; }
+      header, nav, .no-print, #toast, #errorBanner { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin: 0; }
-      .rapor-sheet { border: none; padding: 0; max-width: 100%; page-break-after: always; }
-      table, tr, .ttd-grid { page-break-inside: avoid; }
+      .rapor-wrapper { display: block; }
+      .rapor-page {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .rapor-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
     }
   </style>
 </head>
 <body>
 
-<header>
+<header class="no-print">
   <div>
     <h1>e-Rapor Digital — PKBM BAHRUL ULUM</h1>
     <small>NPSN: P9998612 • Kec. Cicalengka, Kab. Bandung • GitHub Pages + Apps Script</small>
@@ -106,10 +240,10 @@
 
 <nav class="no-print">
   <button class="active" onclick="switchTab('tab-input', this)">1. Input Nilai</button>
-  <button onclick="switchTab('tab-walas', this)">2. Absensi &amp; Walas</button>
+  <button onclick="switchTab('tab-walas', this)">2. Absensi, Sikap &amp; Walas</button>
   <button onclick="switchTab('tab-siswa', this)">3. Data Siswa</button>
   <button onclick="switchTab('tab-copas', this)">4. Siap Copas</button>
-  <button onclick="switchTab('tab-cetak', this)">5. Cetak Rapor</button>
+  <button onclick="switchTab('tab-cetak', this)">5. Cetak Rapor (Format Resmi)</button>
   <button onclick="switchTab('tab-config', this)">6. Pengaturan API</button>
 </nav>
 
@@ -117,7 +251,7 @@
 
   <div id="errorBanner" class="alert-box hidden no-print"></div>
 
-  <section id="tab-config" class="card hidden">
+  <section id="tab-config" class="card hidden no-print">
     <h3 style="margin-top:0;">Koneksi ke Google Apps Script Web App</h3>
     <p style="font-size:13px; color:#4B5563;">
       Pastikan Google Apps Script sudah di-deploy sebagai <strong>Aplikasi web</strong> dengan akses <strong>Siapa saja (Anyone)</strong>.
@@ -133,7 +267,7 @@
     </div>
   </section>
 
-  <section id="tab-input" class="card">
+  <section id="tab-input" class="card no-print">
     <div class="grid-filter">
       <div><label>Rombel</label><select id="selRombel" onchange="onRombelChange()"></select></div>
       <div><label>Mata Pelajaran</label><select id="selMapel" onchange="renderInputTable()"></select></div>
@@ -141,10 +275,10 @@
     </div>
     <div id="infoKurikulumBox" style="font-size:12px; color:#1E4E5F; margin-bottom:8px; font-weight:600;"></div>
     <div style="overflow-x:auto;">
-      <table>
+      <table class="ui-table">
         <thead>
           <tr>
-            <th>No</th><th>NISN</th><th>Nama Warga Belajar</th><th>Formatif</th><th>Sumatif</th><th>Akhir</th><th>TP/KD Dikuasai</th><th>TP/KD Perlu Bimbingan</th>
+            <th>No</th><th>NISN</th><th>Nama Warga Belajar</th><th>Formatif / Pengetahuan</th><th>Sumatif / Keterampilan</th><th>Nilai Akhir</th><th>TP/KD Dikuasai</th><th>TP/KD Perlu Bimbingan</th>
           </tr>
         </thead>
         <tbody id="tbodyInput"></tbody>
@@ -155,15 +289,15 @@
     </div>
   </section>
 
-  <section id="tab-walas" class="card hidden">
+  <section id="tab-walas" class="card hidden no-print">
     <div class="grid-filter">
       <div><label>Rombel</label><select id="selRombelWalas" onchange="populateSiswaWalas()"></select></div>
       <div><label>Warga Belajar</label><select id="selSiswaWalas" onchange="loadWalasForm()"></select></div>
       <div><label>Semester</label><select id="selSemWalas" onchange="loadWalasForm()"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
     </div>
     <div class="grid-filter">
-      <div><label>Sikap Spiritual (K-2013)</label><select id="wSpiritual"><option>Sangat Baik</option><option selected>Baik</option><option>Cukup</option></select></div>
-      <div><label>Sikap Sosial (K-2013)</label><select id="wSosial"><option>Sangat Baik</option><option selected>Baik</option><option>Cukup</option></select></div>
+      <div><label>Predikat Sikap Spiritual</label><select id="wSpiritual"><option value="A">A (Sangat Baik)</option><option value="B" selected>B (Baik)</option><option value="C">C (Cukup)</option></select></div>
+      <div><label>Predikat Sikap Sosial</label><select id="wSosial"><option value="A">A (Sangat Baik)</option><option value="B" selected>B (Baik)</option><option value="C">C (Cukup)</option></select></div>
       <div><label>Sakit</label><input type="number" id="wSakit" value="0" min="0"></div>
       <div><label>Izin</label><input type="number" id="wIzin" value="0" min="0"></div>
       <div><label>Tanpa Keterangan</label><input type="number" id="wAlpa" value="0" min="0"></div>
@@ -171,19 +305,20 @@
     <div class="grid-filter">
       <div><label>Ekstrakurikuler</label><input type="text" id="wEkskul" value="Pramuka / Kepemudaan"></div>
       <div><label>Predikat Ekskul</label><select id="wPredEkskul"><option>Sangat Baik</option><option selected>Baik</option><option>Cukup</option></select></div>
-      <div><label>Keputusan</label><input type="text" id="wKeputusan" value="-"></div>
+      <div><label>Keputusan / Paket Kompetensi</label><input type="text" id="wKeputusan" value="-"></div>
     </div>
     <div style="margin-bottom:10px;"><label>Keterangan Ekskul</label><input type="text" id="wKetEkskul" value="Aktif mengikuti kegiatan pembinaan karakter dan kerja sama tim."></div>
-    <div><label>Catatan Wali Kelas</label><textarea id="wCatatan" rows="3">Terus pertahankan semangat belajar dan kedisiplinan dalam mengikuti setiap modul pembelajaran.</textarea></div>
+    <div><label>Catatan Penanggungjawab Rombel / Wali Kelas</label><textarea id="wCatatan" rows="3">Prestasimu harus dipertahankan terus semangat belajar dimanapun dan kapanpun berada.</textarea></div>
     <div class="toolbar"><button class="btn" id="btnSimpanWalas" onclick="simpanWalas()">Simpan Data Wali Kelas</button></div>
   </section>
 
-  <section id="tab-siswa" class="card hidden">
+  <section id="tab-siswa" class="card hidden no-print">
     <h3 style="margin-top:0;">Tambah / Edit Warga Belajar</h3>
     <input type="hidden" id="editIdSiswa" value="">
     <div class="grid-filter">
       <div><label>Rombel</label><select id="selRombelSiswaForm"></select></div>
-      <div><label>NISN</label><input type="text" id="inpNisnSiswa" placeholder="Contoh: 0091234567"></div>
+      <div><label>Nomor Induk (NIS)</label><input type="text" id="inpNisSiswa" placeholder="Contoh: 0022425013"></div>
+      <div><label>NISN</label><input type="text" id="inpNisnSiswa" placeholder="Contoh: 0107494035"></div>
       <div><label>Nama Lengkap Warga Belajar *</label><input type="text" id="inpNamaSiswa" placeholder="Nama lengkap sesuai ijazah/KK"></div>
       <div><label>Jenis Kelamin</label><select id="selJkSiswa"><option value="L">Laki-laki (L)</option><option value="P">Perempuan (P)</option></select></div>
     </div>
@@ -196,14 +331,14 @@
       <div><label>Filter Tampilan Rombel</label><select id="selRombelSiswaFilter" onchange="renderSiswaTable()"></select></div>
     </div>
     <div style="overflow-x:auto;">
-      <table>
-        <thead><tr><th>No</th><th>ID Siswa</th><th>NISN</th><th>Nama Lengkap</th><th>JK</th><th>Status</th><th>Aksi</th></tr></thead>
+      <table class="ui-table">
+        <thead><tr><th>No</th><th>ID</th><th>NIS</th><th>NISN</th><th>Nama Lengkap</th><th>JK</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody id="tbodySiswa"></tbody>
       </table>
     </div>
   </section>
 
-  <section id="tab-copas" class="card hidden">
+  <section id="tab-copas" class="card hidden no-print">
     <div class="grid-filter">
       <div><label>Rombel</label><select id="selRombelCopas" onchange="onRombelCopasChange()"></select></div>
       <div><label>Mata Pelajaran</label><select id="selMapelCopas" onchange="renderCopasTable()"></select></div>
@@ -214,7 +349,7 @@
       <button class="btn btn-accent" onclick="copyColumn('deskripsi')">Salin Kolom Deskripsi</button>
       <button class="btn btn-outline" onclick="copyColumn('both')">Salin Nilai + Deskripsi</button>
     </div>
-    <table>
+    <table class="ui-table">
       <thead><tr><th>No</th><th>NISN</th><th>Nama Warga Belajar</th><th>Nilai</th><th>Predikat</th><th>Deskripsi</th></tr></thead>
       <tbody id="tbodyCopas"></tbody>
     </table>
@@ -225,17 +360,26 @@
       <div><label>Rombel</label><select id="selRombelCetak" onchange="populateSiswaCetak()"></select></div>
       <div><label>Warga Belajar</label><select id="selSiswaCetak" onchange="renderRaporPrint()"></select></div>
       <div><label>Semester</label><select id="selSemCetak" onchange="renderRaporPrint()"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
-      <div style="display:flex;align-items:flex-end;"><button class="btn" style="width:100%;" onclick="window.print()">Cetak / Simpan PDF</button></div>
+      <div>
+        <label>Mode Nilai Modul</label>
+        <select id="selModeModul" onchange="renderRaporPrint()">
+          <option value="sama">Isi Modul 1, 2, 3 Sama (Nilai Akhir)</option>
+          <option value="modul1">Isi di Modul 1 Saja</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px;">
+        <button class="btn" style="width:100%;" onclick="window.print()">Cetak / Simpan PDF (4 Halaman)</button>
+      </div>
     </div>
-    <div id="printArea" class="rapor-sheet"></div>
+    <div id="printArea" class="rapor-wrapper"></div>
   </section>
 
 </div>
-<div id="toast"></div>
+<div id="toast" class="no-print"></div>
 
 <script>
   const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxYvt8cSYQw8j5aMiER9PH3oD7G5PAGaI4VXibo5u72HYN0wgjTdmZtLb4s0PrvIMtRyA/exec';
-  const STORAGE_KEY = 'PKBM_ERAPOR_API_URL_V3';
+  const STORAGE_KEY = 'PKBM_ERAPOR_API_URL_V4';
   let DB = { lembaga: [], rombel: [], tutor: [], siswa: [], mapel: [], tp: [], nilai: [], walas: [] };
   let TAHUN_AKTIF = '2026/2027';
 
@@ -319,13 +463,13 @@
       const res = await callApi('getInitialData');
       const data = res.data ? res.data : res;
       if (!data.rombel || data.rombel.length === 0) {
-        setErrorBanner('<strong>Terhubung ke Apps Script, tetapi data Rombel kosong.</strong> Pastikan file Excel di Google Drive sudah disimpan sebagai <strong>Google Spreadsheet</strong> dan nama tab-nya sesuai (<code>MASTER_ROMBEL</code>, <code>MASTER_SISWA</code>, dll) dengan header di baris ke-4.');
+        setErrorBanner('<strong>Terhubung ke Apps Script, tetapi data Rombel kosong.</strong> Pastikan file Excel di Google Drive sudah disimpan sebagai <strong>Google Spreadsheet</strong> dengan header di baris ke-4.');
       } else {
         setErrorBanner('');
       }
       initApp(data);
       badge.className = 'badge ok';
-      badge.textContent = `Terhubung (${data.siswa.length} Siswa)`;
+      badge.textContent = `Terhubung (${(data.siswa || []).length} Siswa)`;
       showToast('Data berhasil dimuat dari Google Sheets.');
     } catch (err) {
       badge.className = 'badge err';
@@ -368,7 +512,7 @@
 
   function onRombelChange() {
     const idRmb = document.getElementById('selRombel').value;
-    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb);
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRomb);
     document.getElementById('selMapel').innerHTML = getMapelByRombel(idRmb).map(m => `<option value="${m.Kode_Mapel}">${m.Nama_Mapel_Rapor}</option>`).join('');
     document.getElementById('infoKurikulumBox').textContent = rmb ? `Kurikulum: ${rmb.Kurikulum} | Wali Kelas: ${rmb.Wali_Kelas}` : '';
     renderInputTable();
@@ -454,8 +598,9 @@
     const idSiswa = document.getElementById('selSiswaWalas').value;
     const sem = document.getElementById('selSemWalas').value;
     const w = (DB.walas || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa) || {};
-    document.getElementById('wSpiritual').value = w.Sikap_Spiritual_K13 || 'Baik';
-    document.getElementById('wSosial').value = w.Sikap_Sosial_K13 || 'Baik';
+    const mapSikap = (v) => (v === 'Sangat Baik' || v === 'A') ? 'A' : ((v === 'Cukup' || v === 'C') ? 'C' : 'B');
+    document.getElementById('wSpiritual').value = mapSikap(w.Sikap_Spiritual_K13);
+    document.getElementById('wSosial').value = mapSikap(w.Sikap_Sosial_K13);
     document.getElementById('wSakit').value = w.Sakit || 0;
     document.getElementById('wIzin').value = w.Izin || 0;
     document.getElementById('wAlpa').value = w.Tanpa_Keterangan || 0;
@@ -497,8 +642,8 @@
     const list = (DB.siswa || []).filter(s => s.ID_Rombel === idRmb);
     document.getElementById('tbodySiswa').innerHTML = list.map((s, idx) => `
       <tr>
-        <td>${idx + 1}</td><td>${s.ID_Siswa}</td><td>${s.NISN || '-'}</td><td><strong>${s.Nama_Lengkap}</strong></td>
-        <td>${s.Jenis_Kelamin || '-'}</td><td>${s.Status || 'Aktif'}</td>
+        <td>${idx + 1}</td><td>${s.ID_Siswa}</td><td>${s.NIS || '-'}</td><td>${s.NISN || '-'}</td><td><strong>${s.Nama_Lengkap}</strong></td>
+        <td>${s.Jenis_Kelamin || '-'}</td><td>${s.Status_Siswa || s.Status || 'Aktif'}</td>
         <td><button class="btn btn-outline btn-sm" onclick="editSiswa('${s.ID_Siswa}')">Edit</button></td>
       </tr>
     `).join('');
@@ -509,6 +654,7 @@
     if (!s) return;
     document.getElementById('editIdSiswa').value = s.ID_Siswa;
     document.getElementById('selRombelSiswaForm').value = s.ID_Rombel;
+    document.getElementById('inpNisSiswa').value = s.NIS || '';
     document.getElementById('inpNisnSiswa').value = s.NISN || '';
     document.getElementById('inpNamaSiswa').value = s.Nama_Lengkap || '';
     document.getElementById('selJkSiswa').value = s.Jenis_Kelamin || 'L';
@@ -517,6 +663,7 @@
 
   function resetFormSiswa() {
     document.getElementById('editIdSiswa').value = '';
+    document.getElementById('inpNisSiswa').value = '';
     document.getElementById('inpNisnSiswa').value = '';
     document.getElementById('inpNamaSiswa').value = '';
   }
@@ -525,11 +672,16 @@
     const btn = document.getElementById('btnSimpanSiswa');
     const nama = document.getElementById('inpNamaSiswa').value.trim();
     if (!nama) { showToast('Nama lengkap warga belajar wajib diisi.'); return; }
+    const idRmb = document.getElementById('selRombelSiswaForm').value;
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb) || {};
     btn.disabled = true; btn.textContent = 'Menyimpan...';
     try {
       const res = await callApi('saveSiswa', {
         id_siswa: document.getElementById('editIdSiswa').value,
-        id_rombel: document.getElementById('selRombelSiswaForm').value,
+        id_rombel: idRmb,
+        kelas_setara: rmb.Kelas_Setara || '',
+        fase: rmb.Fase || '',
+        nis: document.getElementById('inpNisSiswa').value.trim(),
         nisn: document.getElementById('inpNisnSiswa').value.trim(),
         nama_lengkap: nama,
         jk: document.getElementById('selJkSiswa').value,
@@ -575,44 +727,327 @@
     renderRaporPrint();
   }
 
+  function getPredikat(val, kkm) {
+    const num = Number(val);
+    if (!val || isNaN(num)) return '';
+    if (num >= 90) return 'A';
+    if (num >= 80) return 'B';
+    if (num >= Number(kkm || 69)) return 'C';
+    return 'D';
+  }
+
+  function toRoman(num) {
+    const map = { '7': 'VII', '8': 'VIII', '9': 'IX', '10': 'X', '11': 'XI', '12': 'XII' };
+    return map[String(num)] || String(num || '-');
+  }
+
+  function buildRaporHeader(namaPKBM, alamatPKBM, paketLabel, tingkatanKls, namaSiswa, paketKompetensi, nisNisn, tahunPelajaran) {
+    return `
+      <div class="rapor-header-grid">
+        <table class="rapor-header-table">
+          <tr><td style="width:38%;">Nama Satuan Pendidikan</td><td style="width:3%;">:</td><td class="val-line">${namaPKBM}</td></tr>
+          <tr><td>Alamat</td><td>:</td><td class="val-plain">${alamatPKBM}</td></tr>
+          <tr><td colspan="3" style="height:6px;"></td></tr>
+          <tr><td>Nama Peserta Didik</td><td>:</td><td class="val-line">${namaSiswa}</td></tr>
+          <tr><td>Nomor Induk/NISN</td><td>:</td><td class="val-plain">${nisNisn}</td></tr>
+        </table>
+        <table class="rapor-header-table">
+          <tr><td colspan="3" class="val-line">${paketLabel}</td></tr>
+          <tr><td style="width:44%;">Tingkatan/Setara Kls.</td><td style="width:3%;">:</td><td class="val-plain">${tingkatanKls}</td></tr>
+          <tr><td colspan="3" style="height:6px;"></td></tr>
+          <tr><td>Paket Kompetensi</td><td>:</td><td class="val-plain">${paketKompetensi}</td></tr>
+          <tr><td>Tahun Pelajaran</td><td>:</td><td class="val-plain">${tahunPelajaran}</td></tr>
+        </table>
+      </div>
+      <div class="rapor-banner">CAPAIAN HASIL BELAJAR</div>
+    `;
+  }
+
+  function buildMapelRows(mapels, idSiswa, sem, modeNilai, kkmDefault, modeModul) {
+    const umum = mapels.filter(m => String(m.Kelompok_Mapel || '').includes('Umum'));
+    const khusus = mapels.filter(m => !String(m.Kelompok_Mapel || '').includes('Umum'));
+
+    let html = `<tr class="row-kelompok"><td colspan="4">Kelompok Umum</td><td colspan="6" class="cell-grey"></td></tr>`;
+    umum.forEach((m, idx) => {
+      const n = (DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === m.Kode_Mapel) || {};
+      const kkm = (m.KKM_K13 && m.KKM_K13 !== '-') ? m.KKM_K13 : kkmDefault;
+      const rawVal = modeNilai === 'keterampilan'
+        ? (n.Nilai_Sumatif_SAS || n.Nilai_Akhir || '')
+        : (n.Nilai_Formatif_Tugas || n.Nilai_Akhir || '');
+      const pred = getPredikat(rawVal, kkm);
+      const m1 = rawVal || '';
+      const m2 = (modeModul === 'sama' && rawVal) ? rawVal : '';
+      const m3 = (modeModul === 'sama' && rawVal) ? rawVal : '';
+      const p1 = pred;
+      const p2 = (modeModul === 'sama') ? pred : '';
+      const p3 = (modeModul === 'sama') ? pred : '';
+      html += `
+        <tr>
+          <td class="center">${idx + 1}</td>
+          <td>${m.Nama_Mapel_Rapor}</td>
+          <td class="center">${m.SKK_JP || '-'}</td>
+          <td class="center">${kkm}</td>
+          <td class="center">${m1}</td>
+          <td class="center">${m2}</td>
+          <td class="center">${m3}</td>
+          <td class="center">${p1}</td>
+          <td class="center">${p2}</td>
+          <td class="center">${p3}</td>
+        </tr>
+      `;
+    });
+
+    const noStart = umum.length + 1;
+    const mulok = khusus.find(m => m.Kode_Mapel === 'BSUN' || String(m.Nama_Mapel_Rapor).toLowerCase().includes('sunda'));
+    const ktrw = khusus.find(m => m.Kode_Mapel === 'KTRW' || String(m.Nama_Mapel_Rapor).toLowerCase().includes('keterampilan'));
+
+    const nMulok = mulok ? ((DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === mulok.Kode_Mapel) || {}) : {};
+    const vMulok = modeNilai === 'keterampilan' ? (nMulok.Nilai_Sumatif_SAS || nMulok.Nilai_Akhir || '') : (nMulok.Nilai_Formatif_Tugas || nMulok.Nilai_Akhir || '');
+    const pMulok = getPredikat(vMulok, kkmDefault);
+
+    const nKtrw = ktrw ? ((DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === ktrw.Kode_Mapel) || {}) : {};
+    const vKtrw = modeNilai === 'keterampilan' ? (nKtrw.Nilai_Sumatif_SAS || nKtrw.Nilai_Akhir || '') : (nKtrw.Nilai_Formatif_Tugas || nKtrw.Nilai_Akhir || '');
+    const pKtrw = getPredikat(vKtrw, kkmDefault);
+
+    html += `
+      <tr class="row-kelompok"><td colspan="4">Kelompok Khusus</td><td colspan="6"></td></tr>
+      <tr><td class="center">${noStart}</td><td>Pemberdayaan</td><td></td><td></td><td colspan="6" class="cell-grey"></td></tr>
+      <tr>
+        <td></td>
+        <td>${mulok ? mulok.Nama_Mapel_Rapor.replace('Muatan Lokal: ', '') : 'Bahasa Sunda'}</td>
+        <td class="center">${mulok ? (mulok.SKK_JP || 2) : 2}</td>
+        <td class="center">${kkmDefault}</td>
+        <td colspan="3" class="center">${vMulok}</td>
+        <td colspan="3" class="center">${pMulok}</td>
+      </tr>
+      <tr>
+        <td class="center">${noStart + 1}</td>
+        <td>Keterampilan</td>
+        <td></td>
+        <td></td>
+        <td colspan="6" class="cell-grey"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>a. Keterampilan Wajib</td>
+        <td class="center">${ktrw ? (ktrw.SKK_JP || 2) : 2}</td>
+        <td class="center">${kkmDefault}</td>
+        <td colspan="3" class="center">${vKtrw}</td>
+        <td colspan="3" class="center">${pKtrw}</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>b. Keterampilan Pilihan</td>
+        <td></td>
+        <td></td>
+        <td colspan="6" class="cell-grey"></td>
+      </tr>
+    `;
+    return html;
+  }
+
   function renderRaporPrint() {
     const idRmb = document.getElementById('selRombelCetak').value;
     const idSiswa = document.getElementById('selSiswaCetak').value;
     const sem = document.getElementById('selSemCetak').value;
+    const modeModul = document.getElementById('selModeModul').value;
+
     const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb) || {};
     const siswa = (DB.siswa || []).find(s => s.ID_Siswa === idSiswa) || {};
     const mapels = getMapelByRombel(idRmb);
     const walas = (DB.walas || []).find(w => w.Tahun_Pelajaran === TAHUN_AKTIF && w.Semester === sem && w.ID_Siswa === idSiswa) || {};
-    const isK13 = String(rmb.Kurikulum || '').includes('2013');
+
     const namaPKBM = getSetting('Nama Satuan Pendidikan', 'PKBM BAHRUL ULUM');
-    const kepalaPKBM = getSetting('Nama Kepala PKBM', 'Aliyyin Fakhruddin Al-Khozin, S.Ag.');
+    const alamatPKBM = getSetting('Alamat Jalan / Kampung', 'Kp. Warung Lahang 001/008');
+    const kepalaPKBM = getSetting('Nama Kepala PKBM', 'SITI RACHMATILAH MUTMAINAH, S.E., M.M.');
+    const nipKepala = getSetting('NIP Kepala PKBM', '-');
+    const tglRapor = getSetting('Tempat & Tanggal Rapor', 'Cicalengka, 19 Desember 2026');
+    const kkmDefault = getSetting('KKM Default (Khusus K-2013)', '70');
 
-    const rowsNilai = mapels.map((m, idx) => {
-      const n = (DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === m.Kode_Mapel) || {};
-      return `<tr><td style="text-align:center;">${idx + 1}</td><td>${m.Nama_Mapel_Rapor}</td><td style="text-align:center;">${m.SKK_JP}</td>${isK13 ? `<td style="text-align:center;">${m.KKM_K13 || 70}</td>` : ''}<td style="text-align:center;font-weight:700;">${n.Nilai_Akhir || '-'}</td>${isK13 ? `<td style="text-align:center;">${n.Predikat_K13 || '-'}</td>` : ''}<td>${n.Deskripsi_Capaian_Otomatis || '-'}</td></tr>`;
-    }).join('');
+    const jenjangMap = { 'Paket A': 'Paket A Setara SD', 'Paket B': 'Paket B Setara SMP', 'Paket C': 'Paket C Setara SMA' };
+    const paketLabel = jenjangMap[rmb.Program_Paket] || (rmb.Program_Paket || 'Paket B Setara SMP');
+    const tingkatanNum = String(rmb.Tingkatan || '').replace(/[^0-9]/g, '') || '3';
+    const tingkatanKls = `${tingkatanNum}/${toRoman(rmb.Kelas_Setara)}`;
+    const paketKompetensi = `${tingkatanNum}.${sem === 'Ganjil' ? '1' : '2'}`;
+    const nisNisn = `${siswa.NIS || '-'} / ${siswa.NISN || '-'} /`;
+    const namaSiswa = siswa.Nama_Lengkap || '-';
 
-    document.getElementById('printArea').innerHTML = `
-      <div class="rapor-kop">
-        <h2>${namaPKBM}</h2>
-        <p>NPSN: ${getSetting('NPSN', 'P9998612')} • Kec. Cicalengka, Kab. Bandung</p>
-        <p><strong>LAPORAN HASIL BELAJAR PESERTA DIDIK (${rmb.Program_Paket || ''})</strong></p>
-      </div>
-      <table class="meta-table" style="width:100%;margin-bottom:10px;">
-        <tr><td>Nama</td><td>: <strong>${siswa.Nama_Lengkap || '-'}</strong></td><td>Kelas / Fase</td><td>: ${rmb.Kelas_Setara || '-'} / ${rmb.Fase || '-'}</td></tr>
-        <tr><td>NISN</td><td>: ${siswa.NISN || '-'}</td><td>Semester / TP</td><td>: ${sem} / ${TAHUN_AKTIF}</td></tr>
-      </table>
-      <table class="nilai-table">
-        <thead><tr><th>No</th><th>Mata Pelajaran</th><th>SKK</th>${isK13 ? '<th>KKM</th>' : ''}<th>Nilai</th>${isK13 ? '<th>Pred</th>' : ''}<th>Capaian Kompetensi</th></tr></thead>
-        <tbody>${rowsNilai}</tbody>
-      </table>
-      <p style="margin-top:12px;"><strong>Catatan Wali Kelas:</strong> ${walas.Catatan_Wali_Kelas || '-'}</p>
-      <div class="ttd-grid">
-        <div><p>Orang Tua / Wali</p><div class="ttd-space"></div><p>( ...................... )</p></div>
-        <div><p>Kepala ${namaPKBM}</p><div class="ttd-space"></div><p><strong><u>${kepalaPKBM}</u></strong></p></div>
-        <div><p>Wali Kelas</p><div class="ttd-space"></div><p><strong><u>${rmb.Wali_Kelas || '-'}</u></strong></p></div>
+    const predSpRaw = walas.Sikap_Spiritual_K13 || 'B';
+    const predSp = (predSpRaw === 'Sangat Baik' || predSpRaw === 'A') ? 'A' : ((predSpRaw === 'Cukup' || predSpRaw === 'C') ? 'C' : 'B');
+    const labelSp = predSp === 'A' ? 'Sangat Baik' : (predSp === 'B' ? 'Baik' : 'Cukup');
+
+    const predSoRaw = walas.Sikap_Sosial_K13 || 'B';
+    const predSo = (predSoRaw === 'Sangat Baik' || predSoRaw === 'A') ? 'A' : ((predSoRaw === 'Cukup' || predSoRaw === 'C') ? 'C' : 'B');
+    const labelSo = predSo === 'A' ? 'Sangat Baik' : (predSo === 'B' ? 'Baik' : 'Cukup');
+
+    const headerHTML = buildRaporHeader(namaPKBM, alamatPKBM, paketLabel, tingkatanKls, namaSiswa, paketKompetensi, nisNisn, TAHUN_AKTIF);
+
+    // HALAMAN 1: A. SIKAP
+    const page1 = `
+      <div class="rapor-page">
+        ${headerHTML}
+        <div class="rapor-sec-title">A. Sikap</div>
+        <div class="rapor-sub-title">1. Sikap Spiritual</div>
+        <table class="rapor-tbl">
+          <thead><tr><th style="width:24%;">Predikat</th><th>Deskripsi</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="sikap-predikat-cell">${predSp}</td>
+              <td class="sikap-desc-cell">${namaSiswa}, Memiliki sikap spiritual ${labelSp}, antara lain konsisten dalam ketaatan beribadah, toleransi dalam beribadah, berperilaku syukur dan berdoa sebelum dan sesudah melakukan kegiatan.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="rapor-sub-title" style="margin-top:16px;">2. Sikap Sosial</div>
+        <table class="rapor-tbl">
+          <thead><tr><th style="width:24%;">Predikat</th><th>Deskripsi</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="sikap-predikat-cell">${predSo}</td>
+              <td class="sikap-desc-cell">${namaSiswa}, Memiliki sikap sosial ${labelSo}, antara lain konsisten dalam tanggung jawab, disiplin, percaya diri peduli, jujur dan santun.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     `;
+
+    // HALAMAN 2: B. PENGETAHUAN
+    const page2 = `
+      <div class="rapor-page">
+        ${headerHTML}
+        <div class="rapor-sec-title">B. Pengetahuan</div>
+        <table class="rapor-tbl">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:5%;">No</th>
+              <th rowspan="2" style="width:39%;">Mata Pelajaran</th>
+              <th rowspan="2" style="width:6%;">SKK</th>
+              <th rowspan="2" style="width:6%;">KKM</th>
+              <th colspan="3">Nilai</th>
+              <th colspan="3">Predikat</th>
+            </tr>
+            <tr>
+              <th style="width:7.5%;">Modul 1</th>
+              <th style="width:7.5%;">Modul 2</th>
+              <th style="width:7.5%;">Modul 3</th>
+              <th style="width:7.2%;">Modul 1</th>
+              <th style="width:7.2%;">Modul 2</th>
+              <th style="width:7.1%;">Modul 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${buildMapelRows(mapels, idSiswa, sem, 'pengetahuan', kkmDefault, modeModul)}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // HALAMAN 3: C. KETERAMPILAN
+    const page3 = `
+      <div class="rapor-page">
+        ${headerHTML}
+        <div class="rapor-sec-title">C. Keterampilan</div>
+        <table class="rapor-tbl">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:5%;">No</th>
+              <th rowspan="2" style="width:39%;">Mata Pelajaran</th>
+              <th rowspan="2" style="width:6%;">SKK</th>
+              <th rowspan="2" style="width:6%;">KKM</th>
+              <th colspan="3">Nilai</th>
+              <th colspan="3">Predikat</th>
+            </tr>
+            <tr>
+              <th style="width:7.5%;">Modul 1</th>
+              <th style="width:7.5%;">Modul 2</th>
+              <th style="width:7.5%;">Modul 3</th>
+              <th style="width:7.2%;">Modul 1</th>
+              <th style="width:7.2%;">Modul 2</th>
+              <th style="width:7.1%;">Modul 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${buildMapelRows(mapels, idSiswa, sem, 'keterampilan', kkmDefault, modeModul)}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // HALAMAN 4: D. EKSTRA KURIKULER, E. KEGIATAN, F. CATATAN, G. TANGGAPAN & TTD
+    const ekskul1 = walas.Ekskul_1 || `Kegiatan Eskul 1 (${paketKompetensi})`;
+    const predEks1 = walas.Predikat_Ekskul_1 || '-';
+    const ketEks1 = walas.Keterangan_Ekskul_1 || '-';
+    const catatanWalas = walas.Catatan_Wali_Kelas || `${namaSiswa} Prestasimu harus dipertahankan terus semangat belajar dimanapun dan kapanpun berada.`;
+
+    const page4 = `
+      <div class="rapor-page">
+        ${headerHTML}
+        <div class="rapor-sec-title">D. Ekstra Kurikuler</div>
+        <table class="rapor-tbl">
+          <thead>
+            <tr>
+              <th style="width:5%;">No</th>
+              <th style="width:35%;">Kegiatan Ekstrakurikuler</th>
+              <th style="width:12%;">Predikat</th>
+              <th>Deskripsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="center" style="height:28px;">1</td><td>${ekskul1}</td><td class="center">${predEks1}</td><td>${ketEks1}</td></tr>
+            <tr><td class="center" style="height:28px;">2</td><td>Kegiatan Eskul 2 (${paketKompetensi})</td><td class="center">-</td><td>-</td></tr>
+            <tr><td class="center" style="height:28px;">3</td><td>Kegiatan Eskul 3 (${paketKompetensi})</td><td class="center">-</td><td>-</td></tr>
+          </tbody>
+        </table>
+
+        <div class="rapor-sec-title">E. Kegiatan / Ketidakhadiran</div>
+        <table class="rapor-tbl">
+          <thead>
+            <tr>
+              <th style="width:5%;">No</th>
+              <th style="width:35%;">Jenis Kegiatan / Keterangan</th>
+              <th>Prestasi / Jumlah Hari</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="center">1</td><td>Sakit</td><td>${walas.Sakit || 0} hari</td></tr>
+            <tr><td class="center">2</td><td>Izin</td><td>${walas.Izin || 0} hari</td></tr>
+            <tr><td class="center">3</td><td>Tanpa Keterangan</td><td>${walas.Tanpa_Keterangan || 0} hari</td></tr>
+          </tbody>
+        </table>
+
+        <div class="rapor-sec-title">F. Catatan Penanggungjawab Rombel</div>
+        <div class="box-catatan">${catatanWalas}</div>
+
+        <div class="rapor-sec-title">G. Tanggapan Orang Tua/Wali</div>
+        <div class="box-catatan" style="min-height:48px;"></div>
+
+        <div class="rapor-ttd-area">
+          <div class="rapor-ttd-top">
+            <div class="rapor-ttd-col">
+              <div>Mengetahui Orang Tua/Wali</div>
+              <div class="rapor-ttd-space"></div>
+              <div>........................................</div>
+            </div>
+            <div class="rapor-ttd-col">
+              <div>${tglRapor}</div>
+              <div>Penanggung jawab Rombel,</div>
+              <div class="rapor-ttd-space"></div>
+              <div class="bold">${rmb.Wali_Kelas || '-'}</div>
+              <div>NIP ${rmb.NIP_Wali_Kelas || '-'}</div>
+            </div>
+          </div>
+          <div class="rapor-ttd-center">
+            <div>Mengetahui:</div>
+            <div>Kepala ${namaPKBM}</div>
+            <div class="rapor-ttd-space"></div>
+            <div class="bold">${kepalaPKBM}</div>
+            <div>NIP ${nipKepala}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('printArea').innerHTML = page1 + page2 + page3 + page4;
   }
 </script>
 </body>
