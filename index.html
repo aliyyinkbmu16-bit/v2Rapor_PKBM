@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>e-Rapor Digital — PKBM Bahrul Ulum (GitHub Pages)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Rapor Digital — PKBM Bahrul Ulum</title>
   <style>
     :root {
       --primary: #1E4E5F;
@@ -37,11 +38,11 @@
       padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .grid-filter {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px;
     }
     label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
     select, input, textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
     th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: middle; }
@@ -51,17 +52,25 @@
       border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;
     }
     .btn:hover { background: var(--primary-light); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent { background: var(--accent); }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     .badge {
       display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px;
-      font-weight: 700; background: #E0F2FE; color: #0369A1;
+      font-weight: 700; background: #FEF3C7; color: #92400E;
+    }
+    .badge.ok { background: #D1FAE5; color: #065F46; }
+    .badge.err { background: #FEE2E2; color: #991B1B; }
+    .alert-box {
+      background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B;
+      padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px;
     }
     .hidden { display: none !important; }
     #toast {
       position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
-      padding: 12px 18px; border-radius: 8px; font-size: 13px; z-index: 9999; display: none;
+      padding: 12px 18px; border-radius: 8px; font-size: 13px; z-index: 9999; display: none; max-width: 380px;
     }
     .rapor-sheet {
       background: #fff; padding: 20mm 18mm; border: 1px solid #9CA3AF;
@@ -92,31 +101,35 @@
     <h1>e-Rapor Digital — PKBM BAHRUL ULUM</h1>
     <small>NPSN: P9998612 • Kec. Cicalengka, Kab. Bandung • GitHub Pages + Apps Script</small>
   </div>
-  <span class="badge" id="badgeStatus">Belum Terhubung API</span>
+  <span class="badge" id="badgeStatus">Menghubungkan API...</span>
 </header>
 
 <nav class="no-print">
   <button class="active" onclick="switchTab('tab-input', this)">1. Input Nilai</button>
   <button onclick="switchTab('tab-walas', this)">2. Absensi &amp; Walas</button>
-  <button onclick="switchTab('tab-copas', this)">3. Siap Copas</button>
-  <button onclick="switchTab('tab-cetak', this)">4. Cetak Rapor</button>
-  <button onclick="switchTab('tab-config', this)">5. Pengaturan API</button>
+  <button onclick="switchTab('tab-siswa', this)">3. Data Siswa</button>
+  <button onclick="switchTab('tab-copas', this)">4. Siap Copas</button>
+  <button onclick="switchTab('tab-cetak', this)">5. Cetak Rapor</button>
+  <button onclick="switchTab('tab-config', this)">6. Pengaturan API</button>
 </nav>
 
 <div class="container">
 
+  <div id="errorBanner" class="alert-box hidden no-print"></div>
+
   <section id="tab-config" class="card hidden">
     <h3 style="margin-top:0;">Koneksi ke Google Apps Script Web App</h3>
     <p style="font-size:13px; color:#4B5563;">
-      Tempel URL <strong>Web App</strong> dari Google Apps Script Anda (yang memuat <code>Kode.gs</code>). URL ini akan disimpan di browser Anda.
+      Pastikan Google Apps Script sudah di-deploy sebagai <strong>Aplikasi web</strong> dengan akses <strong>Siapa saja (Anyone)</strong>.
     </p>
     <div style="margin-bottom:12px;">
       <label>URL Google Apps Script Web App (/exec)</label>
-      <input type="url" id="apiUrlInput" value="https://script.google.com/macros/s/AKfycbxYvt8cSYQw8j5aMiER9PH3oD7G5PAGaI4VXibo5u72HYN0wgjTdmZtLb4s0PrvIMtRyA/exec" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+      <input type="url" id="apiUrlInput" value="https://script.google.com/macros/s/AKfycbxYvt8cSYQw8j5aMiER9PH3oD7G5PAGaI4VXibo5u72HYN0wgjTdmZtLb4s0PrvIMtRyA/exec">
     </div>
     <div class="toolbar">
       <button class="btn" onclick="saveApiUrl()">Simpan &amp; Muat Data</button>
       <button class="btn btn-outline" onclick="loadFromApi()">Muat Ulang Data</button>
+      <button class="btn btn-outline" onclick="resetApiUrl()">Reset ke URL Default</button>
     </div>
   </section>
 
@@ -138,7 +151,7 @@
       </table>
     </div>
     <div class="toolbar">
-      <button class="btn" onclick="simpanNilai()">Simpan Nilai ke Google Sheets</button>
+      <button class="btn" id="btnSimpanNilai" onclick="simpanNilai()">Simpan Nilai ke Google Sheets</button>
     </div>
   </section>
 
@@ -162,7 +175,32 @@
     </div>
     <div style="margin-bottom:10px;"><label>Keterangan Ekskul</label><input type="text" id="wKetEkskul" value="Aktif mengikuti kegiatan pembinaan karakter dan kerja sama tim."></div>
     <div><label>Catatan Wali Kelas</label><textarea id="wCatatan" rows="3">Terus pertahankan semangat belajar dan kedisiplinan dalam mengikuti setiap modul pembelajaran.</textarea></div>
-    <div class="toolbar"><button class="btn" onclick="simpanWalas()">Simpan Data Wali Kelas</button></div>
+    <div class="toolbar"><button class="btn" id="btnSimpanWalas" onclick="simpanWalas()">Simpan Data Wali Kelas</button></div>
+  </section>
+
+  <section id="tab-siswa" class="card hidden">
+    <h3 style="margin-top:0;">Tambah / Edit Warga Belajar</h3>
+    <input type="hidden" id="editIdSiswa" value="">
+    <div class="grid-filter">
+      <div><label>Rombel</label><select id="selRombelSiswaForm"></select></div>
+      <div><label>NISN</label><input type="text" id="inpNisnSiswa" placeholder="Contoh: 0091234567"></div>
+      <div><label>Nama Lengkap Warga Belajar *</label><input type="text" id="inpNamaSiswa" placeholder="Nama lengkap sesuai ijazah/KK"></div>
+      <div><label>Jenis Kelamin</label><select id="selJkSiswa"><option value="L">Laki-laki (L)</option><option value="P">Perempuan (P)</option></select></div>
+    </div>
+    <div class="toolbar" style="margin-bottom:16px;">
+      <button class="btn" id="btnSimpanSiswa" onclick="simpanSiswa()">Simpan Data Siswa</button>
+      <button class="btn btn-outline" onclick="resetFormSiswa()">Batal / Tambah Baru</button>
+    </div>
+
+    <div class="grid-filter">
+      <div><label>Filter Tampilan Rombel</label><select id="selRombelSiswaFilter" onchange="renderSiswaTable()"></select></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>No</th><th>ID Siswa</th><th>NISN</th><th>Nama Lengkap</th><th>JK</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tbodySiswa"></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="tab-copas" class="card hidden">
@@ -197,14 +235,25 @@
 
 <script>
   const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxYvt8cSYQw8j5aMiER9PH3oD7G5PAGaI4VXibo5u72HYN0wgjTdmZtLb4s0PrvIMtRyA/exec';
-  const STORAGE_KEY = 'PKBM_ERAPOR_API_URL';
+  const STORAGE_KEY = 'PKBM_ERAPOR_API_URL_V3';
   let DB = { lembaga: [], rombel: [], tutor: [], siswa: [], mapel: [], tp: [], nilai: [], walas: [] };
   let TAHUN_AKTIF = '2026/2027';
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, 3500);
+    setTimeout(() => { t.style.display = 'none'; }, 4000);
+  }
+
+  function setErrorBanner(htmlMsg) {
+    const el = document.getElementById('errorBanner');
+    if (!htmlMsg) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+    } else {
+      el.innerHTML = htmlMsg;
+      el.classList.remove('hidden');
+    }
   }
 
   function switchTab(id, btn) {
@@ -212,82 +261,114 @@
     document.getElementById(id).classList.remove('hidden');
     document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    if (id === 'tab-siswa') renderSiswaTable();
     if (id === 'tab-copas') renderCopasTable();
     if (id === 'tab-cetak') renderRaporPrint();
   }
 
   function getApiUrl() {
-    return (localStorage.getItem(STORAGE_KEY) || DEFAULT_API_URL).trim();
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return (saved && saved.startsWith('http')) ? saved.trim() : DEFAULT_API_URL;
   }
 
   function saveApiUrl() {
     const u = document.getElementById('apiUrlInput').value.trim();
+    if (!u.startsWith('http')) { showToast('URL tidak valid.'); return; }
     localStorage.setItem(STORAGE_KEY, u);
     showToast('URL API disimpan.');
     loadFromApi();
   }
 
+  function resetApiUrl() {
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('apiUrlInput').value = DEFAULT_API_URL;
+    loadFromApi();
+  }
+
   async function callApi(action, payload = null) {
     const url = getApiUrl();
-    if (!url) throw new Error('URL Apps Script belum diatur di tab Pengaturan API.');
+    let res;
     if (action === 'getInitialData') {
-      const res = await fetch(`${url}?action=getInitialData`);
-      return await res.json();
+      res = await fetch(`${url}?action=getInitialData`, { method: 'GET', redirect: 'follow' });
     } else {
-      const res = await fetch(url, {
+      res = await fetch(url, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, payload })
       });
-      return await res.json();
     }
+    const text = await res.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch (e) {
+      throw new Error('Respons Apps Script bukan JSON. Pastikan saat Deploy Web App pilihan "Yang memiliki akses" diatur ke "Siapa saja (Anyone)".');
+    }
+    if (json && json.status === 'error') {
+      throw new Error('Error Apps Script: ' + json.message);
+    }
+    return json;
   }
 
   async function loadFromApi() {
+    const badge = document.getElementById('badgeStatus');
+    badge.className = 'badge';
+    badge.textContent = 'Memuat data...';
     try {
-      const data = await callApi('getInitialData');
+      const res = await callApi('getInitialData');
+      const data = res.data ? res.data : res;
+      if (!data.rombel || data.rombel.length === 0) {
+        setErrorBanner('<strong>Terhubung ke Apps Script, tetapi data Rombel kosong.</strong> Pastikan file Excel di Google Drive sudah disimpan sebagai <strong>Google Spreadsheet</strong> dan nama tab-nya sesuai (<code>MASTER_ROMBEL</code>, <code>MASTER_SISWA</code>, dll) dengan header di baris ke-4.');
+      } else {
+        setErrorBanner('');
+      }
       initApp(data);
-      document.getElementById('badgeStatus').textContent = 'Terhubung ke Google Sheets';
+      badge.className = 'badge ok';
+      badge.textContent = `Terhubung (${data.siswa.length} Siswa)`;
       showToast('Data berhasil dimuat dari Google Sheets.');
     } catch (err) {
+      badge.className = 'badge err';
+      badge.textContent = 'Gagal Terhubung API';
+      setErrorBanner(`<strong>Gagal memuat data dari Google Sheets:</strong> ${err.message}`);
       showToast(err.message);
     }
   }
 
   function getSetting(paramName, fallback = '') {
-    const found = DB.lembaga.find(r => r.Parameter === paramName);
+    const found = (DB.lembaga || []).find(r => r.Parameter === paramName);
     return found ? found['Nilai / Isian'] : fallback;
   }
 
   window.onload = function() {
-    const saved = getApiUrl();
-    document.getElementById('apiUrlInput').value = saved;
-    if (saved) loadFromApi();
-    else {
-      document.getElementById('tab-input').classList.add('hidden');
-      document.getElementById('tab-config').classList.remove('hidden');
-    }
+    document.getElementById('apiUrlInput').value = getApiUrl();
+    loadFromApi();
   };
 
   function initApp(data) {
     DB = data;
     TAHUN_AKTIF = getSetting('Tahun Pelajaran Aktif', '2026/2027');
-    ['selRombel', 'selRombelWalas', 'selRombelCopas', 'selRombelCetak'].forEach(id => {
-      document.getElementById(id).innerHTML = DB.rombel.map(r => `<option value="${r.ID_Rombel}">${r.Nama_Rombel} (${r.Kurikulum})</option>`).join('');
+    const rombelOptions = (DB.rombel || []).map(r => `<option value="${r.ID_Rombel}">${r.Nama_Rombel} (${r.Kurikulum})</option>`).join('');
+    ['selRombel', 'selRombelWalas', 'selRombelSiswaForm', 'selRombelSiswaFilter', 'selRombelCopas', 'selRombelCetak'].forEach(id => {
+      document.getElementById(id).innerHTML = rombelOptions;
     });
-    onRombelChange(); populateSiswaWalas(); onRombelCopasChange(); populateSiswaCetak();
+    onRombelChange();
+    populateSiswaWalas();
+    renderSiswaTable();
+    onRombelCopasChange();
+    populateSiswaCetak();
   }
 
   function getMapelByRombel(idRombel) {
-    const rmb = DB.rombel.find(r => r.ID_Rombel === idRombel);
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRombel);
     if (!rmb) return [];
     const kls = String(rmb.Kelas_Setara);
-    return DB.mapel.filter(m => m.Jenjang_Paket === rmb.Program_Paket && String(m.Kelas_Setara).split(',').map(s => s.trim()).includes(kls));
+    return (DB.mapel || []).filter(m => m.Jenjang_Paket === rmb.Program_Paket && String(m.Kelas_Setara).split(',').map(s => s.trim()).includes(kls));
   }
 
   function onRombelChange() {
     const idRmb = document.getElementById('selRombel').value;
-    const rmb = DB.rombel.find(r => r.ID_Rombel === idRombel);
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb);
     document.getElementById('selMapel').innerHTML = getMapelByRombel(idRmb).map(m => `<option value="${m.Kode_Mapel}">${m.Nama_Mapel_Rapor}</option>`).join('');
     document.getElementById('infoKurikulumBox').textContent = rmb ? `Kurikulum: ${rmb.Kurikulum} | Wali Kelas: ${rmb.Wali_Kelas}` : '';
     renderInputTable();
@@ -297,11 +378,16 @@
     const idRmb = document.getElementById('selRombel').value;
     const kdMapel = document.getElementById('selMapel').value;
     const sem = document.getElementById('selSemester').value;
-    const students = DB.siswa.filter(s => s.ID_Rombel === idRmb);
-    const tps = DB.tp.filter(t => t.Kode_Mapel === kdMapel || t.Kode_Mapel === 'PMBD');
+    const students = (DB.siswa || []).filter(s => s.ID_Rombel === idRmb);
+    const tps = (DB.tp || []).filter(t => t.Kode_Mapel === kdMapel || t.Kode_Mapel === 'PMBD');
+
+    if (students.length === 0) {
+      document.getElementById('tbodyInput').innerHTML = '<tr><td colspan="8" style="text-align:center;color:#6B7280;">Belum ada warga belajar di rombel ini. Tambahkan melalui tab <strong>3. Data Siswa</strong>.</td></tr>';
+      return;
+    }
 
     document.getElementById('tbodyInput').innerHTML = students.map((s, idx) => {
-      const ex = DB.nilai.find(n => n.Tahun_Pelajaran === TAHUN_AKTIF && n.Semester === sem && n.ID_Siswa === s.ID_Siswa && n.Kode_Mapel === kdMapel) || {};
+      const ex = (DB.nilai || []).find(n => n.Tahun_Pelajaran === TAHUN_AKTIF && n.Semester === sem && n.ID_Siswa === s.ID_Siswa && n.Kode_Mapel === kdMapel) || {};
       const opts = `<option value="">-- Pilih TP/KD --</option>` + tps.map(t => `<option value="${t.Kalimat_Tujuan_Pembelajaran}">${t.Kode_TP}: ${t.Kalimat_Tujuan_Pembelajaran}</option>`).join('');
       return `<tr data-id="${s.ID_Siswa}" data-nama="${s.Nama_Lengkap}">
         <td>${idx + 1}</td><td>${s.NISN || '-'}</td><td><strong>${s.Nama_Lengkap}</strong></td>
@@ -326,12 +412,17 @@
   }
 
   async function simpanNilai() {
+    const btn = document.getElementById('btnSimpanNilai');
     const idRmb = document.getElementById('selRombel').value;
     const selM = document.getElementById('selMapel');
+    if (!selM.value) { showToast('Pilih mata pelajaran terlebih dahulu.'); return; }
     const kdMapel = selM.value;
     const namaMapel = selM.options[selM.selectedIndex].text;
     const sem = document.getElementById('selSemester').value;
-    const records = Array.from(document.querySelectorAll('#tbodyInput tr')).map(tr => {
+    const rows = Array.from(document.querySelectorAll('#tbodyInput tr[data-id]'));
+    if (rows.length === 0) { showToast('Tidak ada data siswa untuk disimpan.'); return; }
+
+    const records = rows.map(tr => {
       const tpOk = tr.querySelector('.inp-tp-ok').value.trim();
       const tpNo = tr.querySelector('.inp-tp-no').value.trim();
       let desk = '';
@@ -340,13 +431,21 @@
       }
       return { id_siswa: tr.dataset.id, nama_siswa: tr.dataset.nama, formatif: tr.querySelector('.inp-form').value, sumatif: tr.querySelector('.inp-sum').value, tp_dikuasai: tpOk, tp_bimbingan: tpNo, deskripsi: desk };
     });
-    const res = await callApi('saveBatchNilai', { tahun: TAHUN_AKTIF, semester: sem, id_rombel: idRmb, kode_mapel: kdMapel, nama_mapel: namaMapel, records });
-    showToast(res.message);
-    await loadFromApi();
+
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    try {
+      const res = await callApi('saveBatchNilai', { tahun: TAHUN_AKTIF, semester: sem, id_rombel: idRmb, kode_mapel: kdMapel, nama_mapel: namaMapel, records });
+      showToast(res.message);
+      await loadFromApi();
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Nilai ke Google Sheets';
+    }
   }
 
   function populateSiswaWalas() {
-    const list = DB.siswa.filter(s => s.ID_Rombel === document.getElementById('selRombelWalas').value);
+    const list = (DB.siswa || []).filter(s => s.ID_Rombel === document.getElementById('selRombelWalas').value);
     document.getElementById('selSiswaWalas').innerHTML = list.map(s => `<option value="${s.ID_Siswa}">${s.Nama_Lengkap}</option>`).join('');
     loadWalasForm();
   }
@@ -354,7 +453,7 @@
   function loadWalasForm() {
     const idSiswa = document.getElementById('selSiswaWalas').value;
     const sem = document.getElementById('selSemWalas').value;
-    const w = DB.walas.find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa) || {};
+    const w = (DB.walas || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa) || {};
     document.getElementById('wSpiritual').value = w.Sikap_Spiritual_K13 || 'Baik';
     document.getElementById('wSosial').value = w.Sikap_Sosial_K13 || 'Baik';
     document.getElementById('wSakit').value = w.Sakit || 0;
@@ -368,20 +467,82 @@
   }
 
   async function simpanWalas() {
+    const btn = document.getElementById('btnSimpanWalas');
     const idRmb = document.getElementById('selRombelWalas').value;
     const idSiswa = document.getElementById('selSiswaWalas').value;
-    const siswa = DB.siswa.find(s => s.ID_Siswa === idSiswa) || {};
-    const res = await callApi('saveWalasRecord', {
-      tahun: TAHUN_AKTIF, semester: document.getElementById('selSemWalas').value,
-      id_siswa: idSiswa, nama_siswa: siswa.Nama_Lengkap || '', id_rombel: idRmb,
-      sikap_spiritual: document.getElementById('wSpiritual').value, sikap_sosial: document.getElementById('wSosial').value,
-      sakit: document.getElementById('wSakit').value, izin: document.getElementById('wIzin').value, alpa: document.getElementById('wAlpa').value,
-      ekskul: document.getElementById('wEkskul').value, predikat_ekskul: document.getElementById('wPredEkskul').value,
-      ket_ekskul: document.getElementById('wKetEkskul').value, catatan: document.getElementById('wCatatan').value,
-      keputusan: document.getElementById('wKeputusan').value
-    });
-    showToast(res.message);
-    await loadFromApi();
+    if (!idSiswa) { showToast('Pilih warga belajar terlebih dahulu.'); return; }
+    const siswa = (DB.siswa || []).find(s => s.ID_Siswa === idSiswa) || {};
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    try {
+      const res = await callApi('saveWalasRecord', {
+        tahun: TAHUN_AKTIF, semester: document.getElementById('selSemWalas').value,
+        id_siswa: idSiswa, nama_siswa: siswa.Nama_Lengkap || '', id_rombel: idRmb,
+        sikap_spiritual: document.getElementById('wSpiritual').value, sikap_sosial: document.getElementById('wSosial').value,
+        sakit: document.getElementById('wSakit').value, izin: document.getElementById('wIzin').value, alpa: document.getElementById('wAlpa').value,
+        ekskul: document.getElementById('wEkskul').value, predikat_ekskul: document.getElementById('wPredEkskul').value,
+        ket_ekskul: document.getElementById('wKetEkskul').value, catatan: document.getElementById('wCatatan').value,
+        keputusan: document.getElementById('wKeputusan').value
+      });
+      showToast(res.message);
+      await loadFromApi();
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Data Wali Kelas';
+    }
+  }
+
+  function renderSiswaTable() {
+    const idRmb = document.getElementById('selRombelSiswaFilter').value;
+    const list = (DB.siswa || []).filter(s => s.ID_Rombel === idRmb);
+    document.getElementById('tbodySiswa').innerHTML = list.map((s, idx) => `
+      <tr>
+        <td>${idx + 1}</td><td>${s.ID_Siswa}</td><td>${s.NISN || '-'}</td><td><strong>${s.Nama_Lengkap}</strong></td>
+        <td>${s.Jenis_Kelamin || '-'}</td><td>${s.Status || 'Aktif'}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="editSiswa('${s.ID_Siswa}')">Edit</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function editSiswa(idSiswa) {
+    const s = (DB.siswa || []).find(x => x.ID_Siswa === idSiswa);
+    if (!s) return;
+    document.getElementById('editIdSiswa').value = s.ID_Siswa;
+    document.getElementById('selRombelSiswaForm').value = s.ID_Rombel;
+    document.getElementById('inpNisnSiswa').value = s.NISN || '';
+    document.getElementById('inpNamaSiswa').value = s.Nama_Lengkap || '';
+    document.getElementById('selJkSiswa').value = s.Jenis_Kelamin || 'L';
+    showToast('Mode edit: ' + s.Nama_Lengkap);
+  }
+
+  function resetFormSiswa() {
+    document.getElementById('editIdSiswa').value = '';
+    document.getElementById('inpNisnSiswa').value = '';
+    document.getElementById('inpNamaSiswa').value = '';
+  }
+
+  async function simpanSiswa() {
+    const btn = document.getElementById('btnSimpanSiswa');
+    const nama = document.getElementById('inpNamaSiswa').value.trim();
+    if (!nama) { showToast('Nama lengkap warga belajar wajib diisi.'); return; }
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    try {
+      const res = await callApi('saveSiswa', {
+        id_siswa: document.getElementById('editIdSiswa').value,
+        id_rombel: document.getElementById('selRombelSiswaForm').value,
+        nisn: document.getElementById('inpNisnSiswa').value.trim(),
+        nama_lengkap: nama,
+        jk: document.getElementById('selJkSiswa').value,
+        status: 'Aktif'
+      });
+      showToast(res.message);
+      resetFormSiswa();
+      await loadFromApi();
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan Data Siswa';
+    }
   }
 
   function onRombelCopasChange() {
@@ -393,9 +554,9 @@
     const idRmb = document.getElementById('selRombelCopas').value;
     const kdMapel = document.getElementById('selMapelCopas').value;
     const sem = document.getElementById('selSemCopas').value;
-    const students = DB.siswa.filter(s => s.ID_Rombel === idRmb);
+    const students = (DB.siswa || []).filter(s => s.ID_Rombel === idRmb);
     document.getElementById('tbodyCopas').innerHTML = students.map((s, idx) => {
-      const n = DB.nilai.find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === s.ID_Siswa && x.Kode_Mapel === kdMapel) || {};
+      const n = (DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === s.ID_Siswa && x.Kode_Mapel === kdMapel) || {};
       return `<tr><td>${idx + 1}</td><td>${s.NISN || '-'}</td><td>${s.Nama_Lengkap}</td><td class="cp-nilai" style="text-align:center;font-weight:700;">${n.Nilai_Akhir || ''}</td><td style="text-align:center;">${n.Predikat_K13 || ''}</td><td class="cp-desc">${String(n.Deskripsi_Capaian_Otomatis || '').replace(/[\r\n]+/g, ' ').trim()}</td></tr>`;
     }).join('');
   }
@@ -410,7 +571,7 @@
   }
 
   function populateSiswaCetak() {
-    document.getElementById('selSiswaCetak').innerHTML = DB.siswa.filter(s => s.ID_Rombel === document.getElementById('selRombelCetak').value).map(s => `<option value="${s.ID_Siswa}">${s.Nama_Lengkap}</option>`).join('');
+    document.getElementById('selSiswaCetak').innerHTML = (DB.siswa || []).filter(s => s.ID_Rombel === document.getElementById('selRombelCetak').value).map(s => `<option value="${s.ID_Siswa}">${s.Nama_Lengkap}</option>`).join('');
     renderRaporPrint();
   }
 
@@ -418,16 +579,16 @@
     const idRmb = document.getElementById('selRombelCetak').value;
     const idSiswa = document.getElementById('selSiswaCetak').value;
     const sem = document.getElementById('selSemCetak').value;
-    const rmb = DB.rombel.find(r => r.ID_Rombel === idRmb) || {};
-    const siswa = DB.siswa.find(s => s.ID_Siswa === idSiswa) || {};
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb) || {};
+    const siswa = (DB.siswa || []).find(s => s.ID_Siswa === idSiswa) || {};
     const mapels = getMapelByRombel(idRmb);
-    const walas = DB.walas.find(w => w.Tahun_Pelajaran === TAHUN_AKTIF && w.Semester === sem && w.ID_Siswa === idSiswa) || {};
+    const walas = (DB.walas || []).find(w => w.Tahun_Pelajaran === TAHUN_AKTIF && w.Semester === sem && w.ID_Siswa === idSiswa) || {};
     const isK13 = String(rmb.Kurikulum || '').includes('2013');
     const namaPKBM = getSetting('Nama Satuan Pendidikan', 'PKBM BAHRUL ULUM');
     const kepalaPKBM = getSetting('Nama Kepala PKBM', 'Aliyyin Fakhruddin Al-Khozin, S.Ag.');
 
     const rowsNilai = mapels.map((m, idx) => {
-      const n = DB.nilai.find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === m.Kode_Mapel) || {};
+      const n = (DB.nilai || []).find(x => x.Tahun_Pelajaran === TAHUN_AKTIF && x.Semester === sem && x.ID_Siswa === idSiswa && x.Kode_Mapel === m.Kode_Mapel) || {};
       return `<tr><td style="text-align:center;">${idx + 1}</td><td>${m.Nama_Mapel_Rapor}</td><td style="text-align:center;">${m.SKK_JP}</td>${isK13 ? `<td style="text-align:center;">${m.KKM_K13 || 70}</td>` : ''}<td style="text-align:center;font-weight:700;">${n.Nilai_Akhir || '-'}</td>${isK13 ? `<td style="text-align:center;">${n.Predikat_K13 || '-'}</td>` : ''}<td>${n.Deskripsi_Capaian_Otomatis || '-'}</td></tr>`;
     }).join('');
 
