@@ -503,8 +503,8 @@
     populateSiswaCetak();
   }
 
-  function getMapelByRombel(idRombel) {
-    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRombel);
+  function getMapelByRombel(idRmb) {
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb);
     if (!rmb) return [];
     const kls = String(rmb.Kelas_Setara);
     return (DB.mapel || []).filter(m => m.Jenjang_Paket === rmb.Program_Paket && String(m.Kelas_Setara).split(',').map(s => s.trim()).includes(kls));
@@ -512,7 +512,7 @@
 
   function onRombelChange() {
     const idRmb = document.getElementById('selRombel').value;
-    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRomb);
+    const rmb = (DB.rombel || []).find(r => r.ID_Rombel === idRmb);
     document.getElementById('selMapel').innerHTML = getMapelByRombel(idRmb).map(m => `<option value="${m.Kode_Mapel}">${m.Nama_Mapel_Rapor}</option>`).join('');
     document.getElementById('infoKurikulumBox').textContent = rmb ? `Kurikulum: ${rmb.Kurikulum} | Wali Kelas: ${rmb.Wali_Kelas}` : '';
     renderInputTable();
